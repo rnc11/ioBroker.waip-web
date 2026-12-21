@@ -645,6 +645,8 @@ example.
     Re-add it afterwards (or use `npm run release -- --addPlaceholder`).
     Collect changes for the upcoming release underneath it.
 -->
+### **WORK IN PROGRESS**
+
 ### 1.0.2 (2026-12-21)
 
 - Fixed the adapter hanging permanently if the server dropped an HTTP
