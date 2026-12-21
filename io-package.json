@@ -1,8 +1,21 @@
 {
   "common": {
     "name": "waip-web",
-    "version": "1.0.1",
+    "version": "1.0.2",
     "news": {
+      "1.0.2": {
+        "en": "Fixed the adapter hanging permanently if the server dropped an HTTP connection in the middle of a response (no alarms after a start, no session renewal, or a frozen Dashboard)\nUpdated dependencies, including security fixes",
+        "de": "Behoben: Der Adapter blieb dauerhaft hängen, wenn der Server eine HTTP-Verbindung mitten in der Antwort abbrach (keine Alarme nach dem Start, keine Sitzungserneuerung oder eingefrorenes Dashboard)\nAbhängigkeiten aktualisiert, einschließlich Sicherheitskorrekturen",
+        "ru": "Исправлено постоянное зависание адаптера, если сервер разрывал HTTP-соединение посреди ответа (нет тревог после запуска, нет обновления сессии или зависшая панель Dashboard)\nОбновлены зависимости, включая исправления безопасности",
+        "pt": "Corrigido o bloqueio permanente do adaptador quando o servidor interrompia uma ligação HTTP a meio de uma resposta (sem alarmes após o arranque, sem renovação da sessão ou Dashboard bloqueado)\nDependências atualizadas, incluindo correções de segurança",
+        "nl": "Opgelost: de adapter bleef permanent hangen als de server een HTTP-verbinding midden in een antwoord verbrak (geen alarmen na het starten, geen sessievernieuwing of een vastgelopen Dashboard)\nAfhankelijkheden bijgewerkt, inclusief beveiligingsoplossingen",
+        "fr": "Correction du blocage permanent de l'adaptateur lorsque le serveur coupait une connexion HTTP au milieu d'une réponse (aucune alarme après le démarrage, pas de renouvellement de session ou Dashboard figé)\nDépendances mises à jour, y compris des correctifs de sécurité",
+        "it": "Risolto il blocco permanente dell'adattatore quando il server interrompeva una connessione HTTP a metà di una risposta (nessun allarme dopo l'avvio, nessun rinnovo della sessione o Dashboard bloccata)\nDipendenze aggiornate, incluse correzioni di sicurezza",
+        "es": "Corregido el bloqueo permanente del adaptador cuando el servidor cortaba una conexión HTTP en medio de una respuesta (sin alarmas tras el inicio, sin renovación de sesión o Dashboard congelado)\nDependencias actualizadas, incluidas correcciones de seguridad",
+        "pl": "Naprawiono trwałe zawieszanie się adaptera, gdy serwer przerywał połączenie HTTP w trakcie odpowiedzi (brak alarmów po uruchomieniu, brak odnawiania sesji lub zawieszony Dashboard)\nZaktualizowano zależności, w tym poprawki bezpieczeństwa",
+        "uk": "Виправлено постійне зависання адаптера, якщо сервер розривав HTTP-з'єднання посеред відповіді (немає тривог після запуску, немає оновлення сесії або завислий Dashboard)\nОновлено залежності, включно з виправленнями безпеки",
+        "zh-cn": "修复了服务器在响应过程中断开 HTTP 连接时适配器永久挂起的问题（启动后收不到警报、会话不再续期或 Dashboard 冻结）\n更新了依赖项，包括安全修复"
+      },
       "1.0.1": {
         "en": "- `registrationTimeoutSec` and `reconnectDelaySec` are now clamped in\n  code to their admin UI range (1-120s), matching how every other\n  numeric configuration value (e.g. `historySize`, `mapImageWidth`) was\n  already handled - a direct instance config JSON edit/import can no\n  longer set them outside that range.\n- The `stateChange` listener (used only for `dashboard.refreshNow`) is\n  now registered only while the Dashboard feature is enabled, matching\n  its `subscribeStates()` call, instead of unconditionally in the\n  constructor.\n- Fixed the \"Number of Installations\" and \"Current version in stable\n  repository\" badges, which pointed at the shields.io homepage instead\n  of the actual `iobroker.live` badge images and therefore rendered as\n  broken links.",
         "de": "- `RegistrationTimeoutSec` und `ReconnectDelaySec` sind nun fest\n  Code für ihre Admin-UI (1—120 s), passt wie alle\n  Der numerische Wert (z. B. `historySize`, `mapImageWidth`) war\n  schon erledigt — ein JSON-Import kann nicht\n  setzt sie länger aus dem Bereich.\n- Der `StateChange`-Listener (nur für `Dashboard.RefreshNow`) ist\n  jetzt nur bei aktiviertem Dashboard registriert, passend\n  es ist `subscribeStates () `-Aufruf, statt bedingungslos im\n  Konstrukteur.\n- „Anzahl der Installationen“ und „Aktuelle Version“ behoben\n  Archiv“ -Badges, die stattdessen auf die Shields.io-Homepage zeigten\n  der echten `iobroker.live`-Badge-Bilder und daher gerendert als\n  Kaputte Links.",
