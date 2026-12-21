@@ -2379,6 +2379,11 @@ class WaipWeb extends utils.Adapter {
                     data += chunk;
                 });
                 res.on('end', () => resolve({ statusCode: res.statusCode, headers: res.headers, body: data }));
+                // DE: Verbindungsabbruch mitten im Body meldet Node nur hier, nicht über
+                // req.on('error') - ohne diesen Handler bliebe das Promise für immer offen.
+                // EN: Node reports a connection drop mid-body only here, not via
+                // req.on('error') - without this handler the promise would stay pending forever.
+                res.on('error', reject);
             });
             req.on('error', reject);
             req.on('timeout', () => req.destroy(new Error('timeout')));

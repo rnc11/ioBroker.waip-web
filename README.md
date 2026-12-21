@@ -647,6 +647,15 @@ example.
 -->
 ### **WORK IN PROGRESS**
 
+- Fixed the adapter hanging permanently if the server dropped an HTTP
+  connection in the middle of a response. Depending on the moment, this
+  could keep the adapter from ever connecting after a start, stop the
+  session cookie renewal, or freeze the Dashboard until a restart.
+- Updated dependencies, including `@iobroker/testing` to 6.3.6 and
+  security fixes in transitive packages.
+- The Dependabot auto-merge workflow now uses the `pull_request` trigger
+  instead of `pull_request_target`.
+
 ### 1.0.1 (2026-09-19)
 
 - `registrationTimeoutSec` and `reconnectDelaySec` are now clamped in

@@ -1065,6 +1065,50 @@ describe('WaipWeb - syncDashboardObjects / deleteObjectTreeAsync (mocked ioBroke
     });
 });
 
+describe('httpGet', () => {
+    const http = require('node:http');
+    let server;
+
+    function startServer(handler) {
+        return new Promise(resolve => {
+            server = http.createServer(handler).listen(0, '127.0.0.1', () => {
+                resolve(`http://127.0.0.1:${server.address().port}/`);
+            });
+        });
+    }
+
+    afterEach(done => {
+        server.closeAllConnections();
+        server.close(done);
+    });
+
+    it('resolves with status code and body on a complete response', async () => {
+        const url = await startServer((req, res) => res.end('ok'));
+        const res = await t.WaipWeb.prototype.httpGet(url);
+        expect(res.statusCode).to.equal(200);
+        expect(res.body).to.equal('ok');
+    });
+
+    it('rejects when the connection drops mid-body (regression: promise never settled)', async () => {
+        // DE: Ohne res.on('error') blieb das Promise für immer offen - onReady() erreichte
+        // connect() nie, bzw. die Keepalive-Kette/Dashboard-Queue stand dauerhaft still.
+        // EN: Without res.on('error') the promise stayed pending forever - onReady() never
+        // reached connect(), or the keepalive chain/dashboard queue stalled permanently.
+        const url = await startServer((req, res) => {
+            res.writeHead(200, { 'Content-Length': 100 });
+            res.write('partial');
+            setTimeout(() => res.destroy(), 20);
+        });
+        let error = null;
+        try {
+            await t.WaipWeb.prototype.httpGet(url);
+        } catch (e) {
+            error = e;
+        }
+        expect(error).to.be.an('error');
+    });
+});
+
 describe('fetchDbrdList', () => {
     const proto = t.WaipWeb.prototype;
 
