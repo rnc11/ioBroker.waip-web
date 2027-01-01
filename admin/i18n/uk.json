@@ -5,7 +5,7 @@
     "Color of the marker dot, or of the polygon outline when one is drawn (see 'Show incident-area polygon').": "Колір точкового маркера або контуру полігона, якщо він малюється (див. 'Показувати полігон зони виклику').",
     "Connection": "З'єднання",
     "Dashboard": "Приладова панель",
-    "Description": "опис",
+    "Description": "Опис",
     "Enable dashboard": "Увімкнути інформаційну панель",
     "For every incident with valid coordinates, downloads OpenStreetMap tiles and composes a PNG centered on the incident's location, with the incident area WAIP-Web sends drawn as an outline (falls back to a marker dot if no area polygon is available). The file path is written to the einsatz.kartenbildPfad state, e.g. for sending as a Pushover attachment from a Blockly/JavaScript script. Only the 10 most recent images are kept, older ones are deleted automatically. Uses the public tile.openstreetmap.org server - keep this to the intended one-image-per-incident use per the OSM Tile Usage Policy.": "Для кожного виклику з коректними координатами завантажує тайли OpenStreetMap і формує PNG-зображення, центроване на місці виклику, з зоною виклику, надісланою WAIP-Web, намальованою у вигляді контуру (якщо полігон зони недоступний, використовується точка-маркер). Шлях до файлу записується у стан einsatz.kartenbildPfad, наприклад для надсилання як вкладення Pushover зі скрипту Blockly/JavaScript. Зберігаються лише 10 останніх зображень, старіші видаляються автоматично. Використовується публічний сервер tile.openstreetmap.org - дотримуйтесь передбаченого використання одного зображення на виклик згідно з OSM Tile Usage Policy.",
     "Generate a map image for each incident": "Створювати зображення карти для кожного виклику",
